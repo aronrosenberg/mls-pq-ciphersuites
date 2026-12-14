@@ -207,7 +207,7 @@ The MLS Working Group does not take a position on this matter.
 The cipher suites with hybrid KEMs are considered broadly applicable.
 
 The pure PQ KEM cipher suites defined in this specification are broadly applicable when paired with a traditional cipher suite using the Amortized PQ MLS Combiner {{?I-D.ietf-mls-combiner}}.
-They are also specifically applicable whenever the risk of a hybrid implementation failure is deemed more likely or more serious than a break of the underlying cryptography; or when the deployment is required to use pure PQ KEMs, for example when{{CNSA2.0}}
+They are also specifically applicable whenever the risk of a hybrid implementation failure is deemed more likely or more serious than a break of the underlying cryptography; or when the deployment is required to use pure PQ KEMs, for example when following {{CNSA2.0}}.
 
 
 ## Algorithm-specific considerations
