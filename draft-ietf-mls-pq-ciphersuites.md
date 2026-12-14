@@ -199,7 +199,7 @@ For example, this is the position taken by the European Cybersecurity Certificat
 
 Others argue that the vast majority of practical attacks against deployed systems exploit implementation errors rather than break cryptographic algorithms directly.
 They point out that hybrid algorithms are inherently complicated and that implementing them well is considerably harder than implementing ML-KEM well, and a more likely source of vulnerabilities "in the wild".
-For example, this is position taken by the United States federal government {{CNSA2.0}}.
+For example, this is the position taken by the United States federal government {{CNSA2.0}}.
 
 A very rough consensus within the IETF community prefers the hybrid-KEM approach.
 The Cryptographic Forum Research Group of the Internet Research Task Force defined all three of the hybrid KEMs used in this specification.
