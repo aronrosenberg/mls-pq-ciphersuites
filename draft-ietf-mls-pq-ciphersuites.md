@@ -146,7 +146,7 @@ For the cipher suites using ML-DSA, the `SignaturePublicKey` ({{Section 5.1.1 of
 
 This specification does not modify the Mandatory-To-Implement (MTI) cipher suite (0x0001), which uses X25519 for key exchange, AES-128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures.
 
-The selection of an MLS cipher suite using ML-KEM (optionally with ML-DSA) has significant implications on the size of structures sent on the wire and stored by MLS clients.
+The selection of an MLS cipher suite using ML-KEM (optionally with ML-DSA signatures) has significant implications on the size of structures sent on the wire and stored by MLS clients.
 Except when using Partial MLS {{?I-D.ietf-mls-partial}}, when a new joiner is added to an MLS group, the new joiner must load the entire ratchet tree.
 The ratchet tree contains a LeafNode object per client, which contains a public KEM key, a public signature key, and a signature.
 
@@ -168,7 +168,7 @@ A group of 50000 clients using cipher suite 0x0021 would require an additional 3
 | 0x0015          | 1184 | 1088 |   32 |   64 |
 | 0x0016          | 1184 | 1088 |   65 |   64 |
 | 0x0017          | 1568 | 1568 |   97 |   96 |
-| 0x0020          | 1216 | 1088 | 1312 | 2420 |
+| 0x0020          | 1216 | 1120 | 1312 | 2420 |
 | 0x0021          | 1184 | 1088 | 1952 | 3309 |
 | 0x0022          | 1568 | 1568 | 2592 | 4627 |
 {: #pq-sizes title="Size comparison among cipher suites" cols="8l 7r 7r 7r 7r"}
