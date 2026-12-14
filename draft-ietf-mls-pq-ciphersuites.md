@@ -54,6 +54,21 @@ informative:
     date: 2026-10
     author:
       org: National Security Agency
+  SIDH-attack:
+    target: https://eprint.iacr.org/2022/975
+    title: "An efficient key recovery attack on SIDH"
+    date: 2022
+    author:
+     -  name: Wouter Castryck
+        org: KU Leuven
+     -  name: Thomas Decru
+        org: KU Leuven
+  ECCG3.0:
+    target: https://certification.enisa.europa.eu/document/download/66de2afa-4863-4115-8253-855a557b6967_en?filename=202612-eccg-acm-3.0.pdf
+    title: "Agreed Cryptographic Mechanisms, Version 3.0"
+    date: 2022-12
+    author:
+      org: European Union Agency for Cybersecurity (ENISA)
 
 
 --- abstract
@@ -111,7 +126,7 @@ ChaCha20-Poly1305 was chosen for acceptable performance when implemented entirel
 
 All other cipher suites specified in this specification use AES256 GCM {{GCM}} as the AEAD algorithm, and HMAC {{!RFC2104}} with SHA-384 {{SHS}} as the hash function.
 
-While many deployment prefer hybrid KEMs, pure PQ KEM cipher suites are preferred by some MLS deployments for use with the Amortized PQ MLS Combiner {{?I-D.ietf-mls-combiner}}, or to align with recommendations from the US government's Commercial National Security Algorithm Suite 2.0 {{CNSA2.0}}.
+While many deployments prefer hybrid KEMs, pure PQ KEM cipher suites are preferred by some MLS deployments for use with the Amortized PQ MLS Combiner {{?I-D.ietf-mls-combiner}}, or to align with recommendations from the US government's Commercial National Security Algorithm Suite 2.0 {{CNSA2.0}}.
 
 ML-KEM uses the SHAKE and SHA-3 algorithms {{FIPS202}} internally (see Section 4.1 of {{MLKEM}}).
 Likewise the three hybrid KEMs {{!I-D.irtf-cfrg-concrete-hybrid-kems}} used in this specification use SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a Key Derivation Function (KDF) inside the hybrid combiner.
@@ -168,11 +183,34 @@ The hash used for the MLS transcript hash is the one referenced in the cipher su
 
 # Security Considerations
 
+## Traditional vs. PQ signatures
+
 The first eight cipher suites defined in this specification combine a post-quantum (or PQ/T hybrid) KEM with a traditional signature algorithm. As such, they are designed to provide confidentiality against quantum and classical attacks, but provide authenticity against classical attacks only.  Thus, these cipher suites do not provide full post-quantum security, only post-quantum confidentiality.
 That post-quantum confidentiality holds only against passive attackers, such as those mounting "harvest now, decrypt later" attacks.
 An attacker able to forge the traditional signatures, or the credentials that bind the signature keys to identities, can inject KeyPackages or group operations and thereby compromise the confidentiality of later epochs.
 
 The last three cipher suites also use post-quantum signature algorithms.
+
+## Hybrid vs. Pure PQ KEMs
+
+Proponents of hybrid KEMs highlight that ML-KEM, lattice-based cryptography, and  post-quantum cryptography generally are relatively new.
+It is possible that a new attack on the ML-KEM algorithm specifically or a new mathematical proof could result in a sudden catastrophic break of ML-KEM, as with the attack on the Supersingular Isogeny Diffie-Hellman (SIDH) protocol {{SIDH-attack}}.
+For example, this is the position taken by the European Cybersecurity Certification Group (ECCG) Sub-group on Cryptography {{ECCG3.0}}.
+
+Others argue that the vast majority of practical attacks against deployed systems exploit implementation errors rather than break cryptographic algorithms directly.
+They point out that hybrid algorithms are inherently complicated and that implementing them well is considerably harder than implementing ML-KEM well, and a more likely source of vulnerabilities "in the wild".
+For example, this is position taken by the United States federal government {{CNSA2.0}}.
+
+A very rough consensus within the IETF community prefers the hybrid-KEM approach.
+The Cryptographic Forum Research Group of the Internet Research Task Force defined all three of the hybrid KEMs used in this specification.
+The MLS Working Group does not take a position on this matter.
+The cipher suites with hybrid KEMs are considered broadly applicable.
+
+The pure PQ KEM cipher suites defined in this specification are broadly applicable when paired with a traditional cipher suite using the Amortized PQ MLS Combiner {{?I-D.ietf-mls-combiner}}.
+They are also specifically applicable whenever the risk of a hybrid implementation failure is deemed more likely or more serious than a break of the underlying cryptography; or when the deployment is required to use pure PQ KEMs, for example when{{CNSA2.0}}
+
+
+## Algorithm-specific considerations
 
 For security considerations related to the KEMs used in this specification, please see the documents that define those KEMs: {{!I-D.ietf-hpke-pq}}, {{!I-D.irtf-cfrg-hybrid-kems}}, and {{!I-D.irtf-cfrg-concrete-hybrid-kems}}.
 For security considerations related to the post-quantum signature algorithms used in this specification, please see {{!I-D.ietf-tls-mldsa}} and {{!RFC9881}}.
