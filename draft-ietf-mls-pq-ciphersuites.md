@@ -193,7 +193,7 @@ The last three cipher suites also use post-quantum signature algorithms.
 
 ## Hybrid vs. Pure PQ KEMs
 
-Proponents of hybrid KEMs highlight that ML-KEM, lattice-based cryptography, and  post-quantum cryptography generally are relatively new.
+Proponents of hybrid KEMs highlight that ML-KEM, lattice-based cryptography, and post-quantum cryptography generally are relatively new.
 It is possible that a new attack on the ML-KEM algorithm specifically or a new mathematical proof could result in a sudden catastrophic break of ML-KEM, as with the attack on the Supersingular Isogeny Diffie-Hellman (SIDH) protocol {{SIDH-attack}}.
 For example, this is the position taken by the European Cybersecurity Certification Group (ECCG) Sub-group on Cryptography {{ECCG3.0}}.
 
