@@ -161,6 +161,7 @@ This specification requests that IANA add the following entries to the "MLS Ciph
 | 0x0020 | MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44 | Y | RFCXXXX |
 | 0x0021 | MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65       |  Y  | RFCXXXX |
 | 0x0022 | MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87      |  Y  | RFCXXXX |
+{: #cipher-suite-names title="Proposed new IANA cipher suite entries"}
 
 
 The mapping of cipher suites to HPKE primitives {{!I-D.ietf-hpke-hpke}}, HMAC hash functions, and TLS signature schemes values {{!RFC9846}} is as follows:
@@ -178,6 +179,8 @@ The mapping of cipher suites to HPKE primitives {{!I-D.ietf-hpke-hpke}}, HMAC ha
 | 0x0020 | 0x647a  | 0x0002 | 0x0003 | SHA384 | mldsa44                |
 | 0x0021 | 0x0041  | 0x0002 | 0x0002 | SHA384 | mldsa65                |
 | 0x0022 | 0x0042  | 0x0002 | 0x0002 | SHA384 | mldsa87                |
+{: #cipher-suite-algs title="Algorithms for new cipher suites"}
+
 
 The hash used for the MLS transcript hash is the one referenced in the cipher suite name. "SHA256" and "SHA384" refer to the SHA-256 and SHA-384 functions defined in {{SHS}}.
 
