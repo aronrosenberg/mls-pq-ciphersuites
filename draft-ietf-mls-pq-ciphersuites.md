@@ -144,7 +144,7 @@ For the cipher suites using ML-DSA, the `SignaturePublicKey` ({{Section 5.1.1 of
 
 # Operational Considerations
 
-This specification does not modify the Mandatory-To-Implement (MTI) cipher suite (0x0001), which uses X25519 for key exchange, AES-128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures.
+This specification does not modify the Mandatory-To-Implement (MTI) cipher suite (0x0001), which uses X25519 for key exchange, AES-128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures ({{Section 17.1 of RFC9420}}).
 
 The selection of an MLS cipher suite using ML-KEM (optionally with ML-DSA signatures) has significant implications on the size of structures sent on the wire and stored by MLS clients.
 Except when using Partial MLS {{?I-D.ietf-mls-partial}}, when a new joiner is added to an MLS group, the new joiner must load the entire ratchet tree.
@@ -180,11 +180,11 @@ While not negligible, the slightly larger size of MLS messages caused by migrati
 The performance of ML-KEM and ML-DSA is comparable to the performance of traditional KEMs and signature algorithms.
 It is unlikely to be a substantial barrier to deployment.
 
-The ReInit mechanism ({{Section 11.2 of !RFC9420}}) was designed to make it relatively straightforward to migrate an existing MLS group to another the cipher suite migration of an existing MLS group.
+The ReInit mechanism ({{Section 11.2 of !RFC9420}}) was designed to make it relatively straightforward to migrate an existing MLS group to another the cipher suite.
 This mechanism relies on the `capabilities.cipher_suites` advertisements in the LeafNodes of each client.
 
 Because of the variety of different applications using MLS and their different needs, interoperability is likely to be managed on a per-application basis.
-For example, the More Instant Messaging Interoperability (MIMI) WG could define an MLS cipher suite that is mandatory-to-implement among MIMI implementations.
+For example, the More Instant Messaging Interoperability (MIMI) WG could define an MLS cipher suite that is MTI among MIMI implementations.
 Popular MLS stack implementations already implement most or all of the registered cipher suites.
 
 
