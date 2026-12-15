@@ -152,7 +152,7 @@ The ratchet tree contains a LeafNode object per client, which contains a public 
 
 For example, moving from the MTI cipher suite to cipher suite 0x0010 (which uses the ML-KEM-768 plus X25519 hybrid KEM), adds 1184 bytes per client to the ratchet tree.
 For a group of 1000 clients (a number frequently encountered in instant messaging applications of MLS), this adds over 1MB to the ratchet tree.
-Using cipher suite 0x0021 (which uses ML-KEM-768, and ML-DSA-65 for signatures), adds over 6MB to the ratchet tree compared to the MTI cipher suite.
+Using cipher suite 0x0021 (which uses the ML-KEM-768 KEM and ML-DSA-65 for signatures), adds over 6MB to the ratchet tree compared to the MTI cipher suite.
 A group of 50000 clients using cipher suite 0x0021 would require an additional 300MB for its ratchet tree.
 
 | Cipher Suite(s) | KEM pubkey | ciphertext | sig pubkey | signature |
