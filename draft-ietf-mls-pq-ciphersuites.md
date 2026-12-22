@@ -151,6 +151,28 @@ These eleven cipher suites fall into five categories as follows:
 
 > Note that security levels for an MLS cipher suite take the security level of the weakest component.
 
+The mapping of cipher suites to HPKE primitives {{!I-D.ietf-hpke-hpke}}, HMAC hash functions, and TLS signature schemes values {{!RFC9846}} is as follows:
+
+| Value  | KEM     | KDF    | AEAD   | Hash   | Signature              |
+|:=======|:========|:=======|:=======|:=======|:=======================|
+| 0x0010 | 0x647a  | 0x0001 | 0x0001 | SHA256 | ed25519                |
+| 0x0011 | 0x647a  | 0x0002 | 0x0002 | SHA384 | ed25519                |
+| 0x0012 | 0x0050  | 0x0001 | 0x0001 | SHA256 | ecdsa_secp256r1_sha256 |
+| 0x0013 | 0x0050  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp256r1_sha256 |
+| 0x0014 | 0x0051  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp384r1_sha384 |
+| 0x0015 | 0x0041  | 0x0002 | 0x0002 | SHA384 | ed25519                |
+| 0x0016 | 0x0041  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp256r1_sha256 |
+| 0x0017 | 0x0042  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp384r1_sha384 |
+| 0x0020 | 0x647a  | 0x0002 | 0x0003 | SHA384 | mldsa44                |
+| 0x0021 | 0x0041  | 0x0002 | 0x0002 | SHA384 | mldsa65                |
+| 0x0022 | 0x0042  | 0x0002 | 0x0002 | SHA384 | mldsa87                |
+{: #cipher-suite-algs title="Algorithms for new cipher suites"}
+
+
+The hash used for the MLS transcript hash is the one referenced in the cipher suite name. "SHA256" and "SHA384" refer to the SHA-256 and SHA-384 functions defined in {{SHS}}.
+
+
+
 Some parts of the community wish to support the 128-bit security level with the same Authenticated Encryption with Associated Data (AEAD) {{!RFC5116}} algorithms and hash function as used in the default cipher suite registered in {{!RFC9420}}: (AES128 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-256 {{SHS}}); while other parts of the community would like to follow recent recommendations to transition immediately to AES256 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-384 {{SHS}}.
 Therefore the hybrid KEM, traditional signature cipher suites at the 128-bit security level (X25519/Ed25519 and P-256), are each registered once with AES128 GCM and SHA-256, and once with AES256 GCM and SHA-384.
 
@@ -193,25 +215,6 @@ Popular MLS stack implementations already implement most or all of the registere
 
 This specification requests that IANA add the entries in {{cipher-suite-names}} to the "MLS Cipher Suites" registry under the "Messaging Layer Security" registry group, replacing "XXXX" with the RFC number assigned to this specification.
 
-The mapping of cipher suites to HPKE primitives {{!I-D.ietf-hpke-hpke}}, HMAC hash functions, and TLS signature schemes values {{!RFC9846}} is as follows:
-
-| Value  | KEM     | KDF    | AEAD   | Hash   | Signature              |
-|:=======|:========|:=======|:=======|:=======|:=======================|
-| 0x0010 | 0x647a  | 0x0001 | 0x0001 | SHA256 | ed25519                |
-| 0x0011 | 0x647a  | 0x0002 | 0x0002 | SHA384 | ed25519                |
-| 0x0012 | 0x0050  | 0x0001 | 0x0001 | SHA256 | ecdsa_secp256r1_sha256 |
-| 0x0013 | 0x0050  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp256r1_sha256 |
-| 0x0014 | 0x0051  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp384r1_sha384 |
-| 0x0015 | 0x0041  | 0x0002 | 0x0002 | SHA384 | ed25519                |
-| 0x0016 | 0x0041  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp256r1_sha256 |
-| 0x0017 | 0x0042  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp384r1_sha384 |
-| 0x0020 | 0x647a  | 0x0002 | 0x0003 | SHA384 | mldsa44                |
-| 0x0021 | 0x0041  | 0x0002 | 0x0002 | SHA384 | mldsa65                |
-| 0x0022 | 0x0042  | 0x0002 | 0x0002 | SHA384 | mldsa87                |
-{: #cipher-suite-algs title="Algorithms for new cipher suites"}
-
-
-The hash used for the MLS transcript hash is the one referenced in the cipher suite name. "SHA256" and "SHA384" refer to the SHA-256 and SHA-384 functions defined in {{SHS}}.
 
 # Security Considerations
 
