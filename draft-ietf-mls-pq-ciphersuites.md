@@ -239,11 +239,22 @@ The cipher suites with hybrid KEMs are considered broadly applicable.
 The pure PQ KEM cipher suites defined in this specification are broadly applicable when paired with a traditional cipher suite using the Amortized PQ MLS Combiner {{?I-D.ietf-mls-combiner}}.
 They are also specifically applicable whenever the risk of a hybrid implementation failure is deemed more likely or more serious than a break of the underlying cryptography; or when the deployment is required to use pure PQ KEMs, for example when following {{CNSA2.0}}.
 
+## Randomness
+
+The MLS protocol, and the cipher suites defined in this document require a cryptographically secure pseudorandom number generator.
+If the randomness used for KEM encapsulation is low entropy or compromised because of a broken or subverted random number generator, the confidentiality guarantees of HPKE degrade significantly.
+Such a situation could also lead to the reuse of the same KEM shared secret and thus to the reuse of same key-nonce pairs for the AEAD.
+The AEADs used in the cipher suites defined in this document are not secure in case of nonce reuse.
+
+Keys generated for KEMs and signature algorithms, and the seeds used to generate ML-DSA signatures also need the same level of randomness.
+
+One way for applications to mitigate the impacts of bad ephemeral randomness is to combine ephemeral randomness with a local long-term secret that has been generated securely, as described in [RFC8937].
 
 ## Algorithm-specific considerations
 
 For security considerations related to the KEMs used in this specification, please see the documents that define those KEMs: {{!I-D.ietf-hpke-pq}}, {{!I-D.irtf-cfrg-hybrid-kems}}, and {{!I-D.irtf-cfrg-concrete-hybrid-kems}}.
 For security considerations related to the post-quantum signature algorithms used in this specification, please see {{!I-D.ietf-tls-mldsa}} and {{!RFC9881}}.
+
 
 --- back
 
