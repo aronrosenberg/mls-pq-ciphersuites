@@ -188,11 +188,12 @@ The PQ/T hybrid KEMs and the pure ML-KEM HPKE integration use the KEMs defined i
 # Extract and Expand functions
 
 ML-KEM uses the SHAKE and SHA-3 algorithms {{FIPS202}} internally (see Section 4.1 of {{MLKEM}}).
-Likewise the three hybrid KEMs {{!I-D.irtf-cfrg-concrete-hybrid-kems}} used in this specification use SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a Key Derivation Function (KDF) inside the hybrid combiner.
+Likewise the three hybrid KEMs {{!I-D.irtf-cfrg-concrete-hybrid-kems}} used in this specification use SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a KDF inside the hybrid combiner.
 
-MLS extensively uses the two-stage KDF functions `Extract` and `Expand` defined in {{Section 4.2 of !I-D.ietf-hpke-hpke}} to derive keys in the ratchet tree {{Section 7.4 of RFC9420}}, the key schedule {{Section 8 of RFC9420}}, and the secret tree {{Section 9 of RFC9420}}.
-In particular, MLS uses the `Extract` function to incorporate commit secrets and pre-shared keys into the key schedule.
-As {{!I-D.ietf-hpke-pq}} does not define either function for "single-stage" KDFs like SHAKE (see {{Section 5 of !I-D.ietf-hpke-pq}}), the cipher suites defined here use the HMAC-based KDF (HKDF) algorithms HKDF-SHA384 and HKDF-SHA256 for the KDF functions used inside MLS.
+Separately from those KEM internals, MLS selects an HPKE KDF for the cipher suite itself.
+{{Section 4.2 of !I-D.ietf-hpke-hpke}} defines two kinds of HPKE KDFs: two-stage KDFs (such as HKDF), which expose separate `Extract` and `Expand` functions, and one-stage KDFs (such as the SHAKE and TurboSHAKE KDFs in {{Section 5 of !I-D.ietf-hpke-pq}}), which expose only a single `Derive` function.
+Because MLS 1.0 calls `Extract` and `Expand` directly across the ratchet tree {{Section 7.4 of RFC9420}}, the key schedule {{Section 8 of RFC9420}} (for example, to mix commit secrets and pre-shared keys), and the secret tree {{Section 9 of RFC9420}}, it requires a two-stage KDF and cannot use a one-stage KDF without extensive changes to MLS.
+For that reason, all cipher suites in this document use the two-stage HKDF algorithms `HKDF-SHA256` or `HKDF-SHA384` as the KDF referenced in {{cipher-suite-algs}}.
 
 
 # ML-DSA with MLS
