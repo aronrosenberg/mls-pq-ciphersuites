@@ -159,7 +159,7 @@ For the cipher suites using ML-DSA, the `SignaturePublicKey` ({{Section 5.1.1 of
 `SignWithLabel` and `VerifyWithLabel` ({{Section 5.1.2 of RFC9420}}) use ML-DSA.Sign and ML-DSA.Verify (Algorithm 3 of {{MLDSA}}) with the serialized `SignContent` as the message and with the {{MLDSA}} context (ctx) parameter set to the empty string; the MLS label carried in `SignContent` provides domain separation.
 
 
-# Operational Considerations
+# Migrating Cipher Suites
 
 This specification does not modify the Mandatory-To-Implement (MTI) cipher suite (0x0001), which uses X25519 for key exchange, AES-128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures ({{Section 17.1 of RFC9420}}).
 
