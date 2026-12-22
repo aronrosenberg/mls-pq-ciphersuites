@@ -108,6 +108,9 @@ Both ML-KEM and ML-DSA were standardized through a process managed by the United
 | 0x0022 | MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87      |  Y  | RFCXXXX |
 {: #cipher-suite-names title="Proposed new IANA cipher suite entries"}
 
+> Note that security levels for an MLS cipher suite take the security level of the weakest component.
+
+
 ## Multiple variations
 
 Following the pattern of base MLS, this specification defines several variations, to allow for users that prefer to only use NIST-approved cryptography, users that prefer a higher security level, users that prefer a PQ/T hybrid KEM or pure ML-KEM, and users that prefer traditional or PQ signatures.
@@ -142,27 +145,7 @@ It is unlikely to be a substantial barrier to deployment.
 
 # Post-quantum KEM Cipher Suites
 
-
-These eleven cipher suites fall into five categories as follows:
-
-- A hybrid KEM "upgrade" from three popular, pre-existing cipher suites
-    - ML-KEM768 + X25519 KEM, Ed25519 signatures, Non-NIST, 128-bit security
-    - ML-KEM768 + P-256 KEM, P-256 signatures, NIST, 128-bit security
-    - ML-KEM1024 + P-384 KEM, P-384 signatures, NIST, 192-bit security
-- A hybrid KEM "upgrade" for two pre-existing cipher suites at the 128-bit security level, but strengthening the baseline AEAD, HASH, and KDF functions.
-    - ML-KEM768 + X25519 KEM, Ed25519 signatures, Non-NIST, 128-bit security
-    - ML-KEM768 + P-256 KEM, P-256 signatures, NIST, 128-bit security
-- A hybrid KEM with PQ signature cipher suite, intended for software environments without hardware accelleration available.
-    - ML-KEM768 + X25519 KEM, ML-DSA-44 signatures, Non-NIST, 128-bit security
-- Three pure PQ KEM with traditional signature cipher suites
-    - ML-KEM768 KEM, Ed25519 signatures, Non-NIST, 128-bit security
-    - ML-KEM768 KEM, P-256 signatures, NIST, 128-bit security
-    - ML-KEM1024 KEM, P-384 signatures, NIST, 192-bit security
-- Two pure PQ KEM and PQ signature cipher suites
-    - ML-KEM768 KEM, ML-DSA-65 signatures, NIST, 192-bit security
-    - ML-KEM1024 KEM, ML-DSA-87 signatures, NIST, 256-bit security
-
-> Note that security levels for an MLS cipher suite take the security level of the weakest component.
+This specification defines the eleven new MLS cipher suites in {{cipher-suite-names}}.
 
 The mapping of cipher suites to HPKE primitives {{!I-D.ietf-hpke-hpke}}, HMAC hash functions, and TLS signature schemes values {{!RFC9846}} is as follows:
 
@@ -181,11 +164,154 @@ The mapping of cipher suites to HPKE primitives {{!I-D.ietf-hpke-hpke}}, HMAC ha
 | 0x0022 | 0x0042  | 0x0002 | 0x0002 | SHA384 | mldsa87                |
 {: #cipher-suite-algs title="Algorithms for new cipher suites"}
 
-
 The hash used for the MLS transcript hash is the one referenced in the cipher suite name. "SHA256" and "SHA384" refer to the SHA-256 and SHA-384 functions defined in {{SHS}}.
 
 The PQ/T hybrid KEMs and the pure ML-KEM HPKE integration use the KEMs defined in {{!I-D.ietf-hpke-pq}}.
 The signature scheme values for ML-DSA-44, ML-DSA-65, and ML-DSA-87 {{MLDSA}} are defined in {{!I-D.ietf-tls-mldsa}}.
+
+
+## MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519
+
+This is the same as Mandatory to Implement (MTI) cipher suite (0x0001), except that the KEM is replaced with a hybrid KEM.
+
+- **Cipher Suite**: 0x0010 (MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519)
+- **Security Level**: 128 bits
+- **KEM**: ML-KEM-768 + X25519 (hybrid)
+- **KDF**: HKDF SHA-256
+- **AEAD**: AES128-GCM
+- **Hash**: SHA-256
+- **Signature**: Ed25519 (traditional)
+
+
+## MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519
+
+This is identical to the previous cipher suite, except that the KDF, AEAD, and Hash functions are stronger.
+
+- **Cipher Suite**: 0x0011 (MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519)
+- **Security Level**: 128 bits
+- **KEM**: ML-KEM-768 + X25519 (hybrid)
+- **KDF**: HKDF SHA-384
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-384
+- **Signature**: Ed25519 (traditional)
+
+
+## MLS_128_MLKEM768P256_AES128GCM_SHA256_P256
+
+This is the same as cipher suite 0x0002, except that the KEM is replaced with a hybrid KEM.
+
+- **Cipher Suite**: 0x0012 (MLS_128_MLKEM768P256_AES128GCM_SHA256_P256)
+- **Security Level**: 128 bits
+- **KEM**: ML-KEM-768 + P-256 (hybrid)
+- **KDF**: HKDF SHA-256
+- **AEAD**: AES128-GCM
+- **Hash**: SHA-256
+- **Signature**: P-256 (traditional)
+
+
+## MLS_128_MLKEM768P256_AES256GCM_SHA384_P256
+
+This is identical to the previous cipher suite, except that the KDF, AEAD, and Hash functions are stronger.
+
+- **Cipher Suite**: 0x0013 (MLS_128_MLKEM768P256_AES256GCM_SHA384_P256)
+- **Security Level**: 128 bits
+- **KEM**: ML-KEM-768 + P-256 (hybrid)
+- **KDF**: HKDF SHA-384
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-384
+- **Signature**: P-256 (traditional)
+
+
+## MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384
+
+This is the same as cipher suite 0x0007, except that the KEM is replaced with a hybrid KEM. (**Note**: the security level of cipher suite 0x0007 in {{Section 17.1 of RFC9420}} was incorrectly listed as 256 instead of 192.)
+
+- **Cipher Suite**: 0x0014 (MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384)
+- **Security Level**: 192 bits
+- **KEM**: ML-KEM-1024 + P-384 (hybrid)
+- **KDF**: HKDF SHA-384
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-384
+- **Signature**: P-384 (traditional)
+
+
+## MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519
+
+This is a pure-PQ KEM, traditional signature cipher suite using the Ed25519 signature algorithm (the same signature scheme as used in the MTI).
+
+- **Cipher Suite**: 0x0015 (MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519)
+- **Security Level**: 128 bits
+- **KEM**: ML-KEM-768 (pure PQ)
+- **KDF**: HKDF SHA-384
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-384
+- **Signature**: Ed25519 (traditional)
+
+
+## MLS_128_MLKEM768_AES256GCM_SHA384_P256
+
+This is a pure-PQ KEM, traditional signature cipher suite using the P-256 signature algorithm.
+
+- **Cipher Suite**: 0x0016 (MLS_128_MLKEM768_AES256GCM_SHA384_P256)
+- **Security Level**: 128 bits
+- **KEM**: ML-KEM-768 (pure PQ)
+- **KDF**: HKDF SHA-384
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-384
+- **Signature**: P-256 (traditional)
+
+
+## MLS_192_MLKEM1024_AES256GCM_SHA384_P384
+
+This is a pure-PQ KEM, traditional signature cipher suite using the P-384 signature algorithm.
+
+- **Cipher Suite**: 0x0017 (MLS_192_MLKEM1024_AES256GCM_SHA384_P384)
+- **Security Level**: 192 bits
+- **KEM**: ML-KEM-1024 (pure PQ)
+- **KDF**: HKDF SHA-384
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-384
+- **Signature**: P-384 (traditional)
+
+
+## MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44
+
+This is a hybrid KEM, pure PQ signature cipher suite, using an AEAD optimized for pure software implementation.
+
+- **Cipher Suite**: 0x0020 (MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44)
+- **Security Level**: 128 bits
+- **KEM**: ML-KEM-768 + X25519 (hybrid)
+- **KDF**: HKDF SHA-384
+- **AEAD**: ChaCha20-Poly1305
+- **Hash**: SHA-384
+- **Signature**: ML-DSA-44 (pure PQ)
+
+
+## MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65
+
+This is a pure PQ KEM, pure PQ signature cipher suite.
+
+- **Cipher Suite**: 0x0021 (MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65)
+- **Security Level**: 192 bits
+- **KEM**: ML-KEM-768 (pure PQ)
+- **KDF**: HKDF SHA-384
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-384
+- **Signature**: ML-DSA-65 (pure PQ)
+
+
+## MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87
+
+This is a pure PQ KEM, pure PQ signature cipher suite with a larger security margin for the pure PQ algorithms.
+
+- **Cipher Suite**: 0x0022 (MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87)
+- **Security Level**: 192 bits
+- **KEM**: ML-KEM-1024 (pure PQ)
+- **KDF**: HKDF SHA-384
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-384
+- **Signature**: ML-DSA-87 (pure PQ)
+
 
 
 # The MLS KDF
