@@ -105,7 +105,7 @@ Both ML-KEM and ML-DSA were standardized through a process managed by the United
 | 0x0017 | MLS_192_MLKEM1024_AES256GCM_SHA384_P384         |  Y  | RFCXXXX |
 | 0x0020 | MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44 | Y | RFCXXXX |
 | 0x0021 | MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65       |  Y  | RFCXXXX |
-| 0x0022 | MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87      |  Y  | RFCXXXX |
+| 0x0022 | MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87      |  Y  | RFCXXXX |
 {: #cipher-suite-names title="Proposed new IANA cipher suite entries"}
 
 > Note that security levels for an MLS cipher suite take the security level of the weakest component.
@@ -300,11 +300,11 @@ This is a pure PQ KEM, pure PQ signature cipher suite.
 - **Signature**: ML-DSA-65 (pure PQ)
 
 
-## MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87
+## MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87
 
 This is a pure PQ KEM, pure PQ signature cipher suite with a larger security margin for the pure PQ algorithms.
 
-- **Cipher Suite**: 0x0022 (MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87)
+- **Cipher Suite**: 0x0022 (MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87)
 - **Security Level**: 192 bits
 - **KEM**: ML-KEM-1024 (pure PQ)
 - **KDF**: HKDF SHA-384
