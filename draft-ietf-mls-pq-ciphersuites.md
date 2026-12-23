@@ -381,9 +381,9 @@ If the randomness used for KEM encapsulation is low entropy or compromised becau
 Such a situation could also lead to the reuse of the same KEM shared secret and thus to the reuse of same key-nonce pairs for the AEAD.
 The AEADs used in the cipher suites defined in this document are not secure in case of nonce reuse.
 
-Keys generated for KEMs and signature algorithms, and the seeds used to generate ML-DSA signatures also need the same level of randomness.
+The same level of randomness is necessary for key generation for all KEMs and signature algorithms mentioned in this document, and for randomized signature generation, especially P-256 and P-384 signatures, unless deterministically generated per {{?RFC6979}}.
 
-One way for applications to mitigate the impacts of bad ephemeral randomness is to combine ephemeral randomness with a local long-term secret that has been generated securely, as described in [RFC8937].
+One way for applications to mitigate the impacts of bad ephemeral randomness is to combine ephemeral randomness with a local long-term secret that has been generated securely, as described in {{?RFC8937}}.
 
 ## Algorithm-specific considerations
 
